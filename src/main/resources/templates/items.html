@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>商品一覧</title>
+</head>
+
+<body>
+	<h1>商品一覧</h1>
+	<form action="/items" method="get">
+		<input type="number" name="maxPrice" th:value="${maxPrice}">円以下 <br>
+		商品名<input type="String" name="keyword" th:value="${keyword}"><button>検索</button>
+	</form>
+	<div>
+		<a href="/items">全商品</a>
+		<a th:each="category:${categories}" th:href="|/items?categoryId=${category.id}|" th:text="${category.name}"
+			style="margin-right: 5px;"></a>
+		<a
+			th:href="@{/items(sort='priceAsc', keyword=${keyword}, maxPrice=${maxPrice}, categoryId=${categoryId})}">安い順</a>
+	</div>
+
+	<table border="1">
+		<tr>
+			<th>商品ID</th>
+			<th>商品名</th>
+			<th>値段</th>
+			<th>更新</th>
+			<th>削除</th>
+		</tr>
+		<tr th:each="item:${items}">
+			<td>[[${item.id}]]</td>
+			<td>[[${item.name}]]</td>
+			<td>[[${item.price}]]</td>
+			<td>
+				<form th:action="@{'/items/' + ${item.id} + '/edit'}" method="get" style="display:inline;">
+					<button type="submit">編集</button>
+				</form>
+			</td>
+			<td>
+				<form th:action="@{'/items/' + ${item.id} + '/delete'}" method="post" style="display:inline;">
+					<button type="submit">削除</button>
+				</form>
+			</td>
+			</td>
+		<tr>
+		<tr>
+
+		</tr>
+	</table>
+	<a href="items/add">新規登録</a>
+
+</body>
+
+</html>

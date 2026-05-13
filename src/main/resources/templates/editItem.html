@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>商品編集</title>
+</head>
+
+<body>
+<h1>商品編集</h1>
+
+<form th:action="@{'/items/' + ${item.id} + '/update'}" method="post">
+
+    <input type="hidden" name="id" th:value="${item.id}" />
+
+    <table border="1">
+        <tr>
+            <th>商品ID</th>
+            <td th:text="${item.id}"></td>
+        </tr>
+
+        <tr>
+            <th>カテゴリーID</th>
+            <td>
+                <input type="number" name="categoryId" th:value="${item.categoryId}">
+            </td>
+        </tr>
+
+        <tr>
+            <th>商品名</th>
+            <td>
+                <input type="text" name="name" th:value="${item.name}">
+            </td>
+        </tr>
+
+        <tr>
+            <th>値段</th>
+            <td>
+                <input type="number" name="price" th:value="${item.price}">
+            </td>
+        </tr>
+    </table>
+
+    <button type="submit">更新</button>
+</form>
+
+</body>
+</html>

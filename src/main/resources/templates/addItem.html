@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>商品登録</title>
+</head>
+
+<body>
+	<h1>商品登録</h1>
+
+	<form action="/items" method="post">
+		<table border="1">
+			
+
+			<tr>
+				<th>カテゴリーID</th>
+				<td><input type="number" name="categoryId" th:value="categoryId"></td>
+			</tr>
+			
+			<tr>
+				<th>商品名</th>
+				<td><input type="text" name="name" th:value="name"></td>
+			</tr>
+			
+			<tr>
+				<th>値段</th>
+				<td><input type="number" name="price" th:value="price"></td>
+			</tr>
+		</table>
+		<button>登録</button>
+	</form>
+
+</body>
+
+</html>

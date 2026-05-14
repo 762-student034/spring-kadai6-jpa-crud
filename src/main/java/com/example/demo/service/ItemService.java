@@ -22,9 +22,9 @@ public class ItemService {
     public List<Item> search(String keyword, Integer maxPrice, Integer categoryId, String sort) {
 
         Specification<Item> spec = Specification
-                .where(SQLGen.hasKeyword(keyword))
+                .where(SQLGen.itemHasKeyword(keyword))
                 .and(SQLGen.hasMaxPrice(maxPrice))
-                .and(SQLGen.hasCategory(categoryId));
+                .and(SQLGen.itemHasCategory(categoryId));
 
         Sort sortOrder = "priceAsc".equals(sort)
                 ? Sort.by("price").ascending()
